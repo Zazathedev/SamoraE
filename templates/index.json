@@ -1,0 +1,335 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "kicker": "Luxury game room & home entertainment",
+        "heading": "Entertainment, elevated.",
+        "text": "Transform your home into an extraordinary entertainment destination with premium game-room collections designed for unforgettable experiences.",
+        "button_label": "Explore collections",
+        "button_link": "shopify://collections",
+        "second_label": "Discover SAMORA",
+        "second_link": "shopify://pages/about",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "collections": {
+      "type": "collection-list",
+      "settings": {
+        "kicker": "The collections",
+        "heading": "Shop by collection",
+        "link_label": "View all",
+        "link": "shopify://collections",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "arcade-machines": {
+          "type": "collection",
+          "settings": {
+            "title": "Arcade Machines",
+            "text": "Upright, wall-mounted and multiplayer cabinets finished for private residences rather than arcade floors.",
+            "collection": "arcade-machines",
+            "fallback_url": "shopify://collections/arcade-machines",
+            "link_label": "Explore collection"
+          }
+        },
+        "pool-tables": {
+          "type": "collection",
+          "settings": {
+            "title": "Pool Tables",
+            "text": "Slate billiard tables, convertible dining tables and tournament formats composed for residential architecture.",
+            "collection": "pool-tables",
+            "fallback_url": "shopify://collections/pool-tables",
+            "link_label": "Explore collection"
+          }
+        },
+        "poker-tables": {
+          "type": "collection",
+          "settings": {
+            "title": "Poker Tables",
+            "text": "Oval, round and casino-rail tables for private games, with surfaces and seating specified per room.",
+            "collection": "poker-tables",
+            "fallback_url": "shopify://collections/poker-tables",
+            "link_label": "Explore collection"
+          }
+        },
+        "shuffleboard-tables": {
+          "type": "collection",
+          "settings": {
+            "title": "Shuffleboard Tables",
+            "text": "Long-format wooden shuffleboards in residential lengths, finished to the room.",
+            "collection": "shuffleboard-tables",
+            "fallback_url": "shopify://collections/shuffleboard-tables",
+            "link_label": "Explore collection"
+          }
+        },
+        "foosball-tables": {
+          "type": "collection",
+          "settings": {
+            "title": "Foosball Tables",
+            "text": "Residential and tournament foosball tables in wood cabinets.",
+            "collection": "foosball-tables",
+            "fallback_url": "shopify://collections/foosball-tables",
+            "link_label": "Explore collection"
+          }
+        },
+        "air-hockey-tables": {
+          "type": "collection",
+          "settings": {
+            "title": "Air Hockey Tables",
+            "text": "Residential and commercial-grade air hockey with blowers meant for a home.",
+            "collection": "air-hockey-tables",
+            "fallback_url": "shopify://collections/air-hockey-tables",
+            "link_label": "Explore collection"
+          }
+        },
+        "racing-simulators": {
+          "type": "collection",
+          "settings": {
+            "title": "Racing Simulators",
+            "text": "Cockpits, seats and complete simulator packages for a dedicated room.",
+            "collection": "racing-simulators",
+            "fallback_url": "shopify://collections/racing-simulators",
+            "link_label": "Explore collection"
+          }
+        },
+        "game-room-furniture": {
+          "type": "collection",
+          "settings": {
+            "title": "Game Room Furniture",
+            "text": "Seating, credenzas and storage that hold a game room together between matches.",
+            "collection": "game-room-furniture",
+            "fallback_url": "shopify://collections/game-room-furniture",
+            "link_label": "Explore collection"
+          }
+        }
+      },
+      "block_order": [
+        "arcade-machines",
+        "pool-tables",
+        "poker-tables",
+        "shuffleboard-tables",
+        "foosball-tables",
+        "air-hockey-tables",
+        "racing-simulators",
+        "game-room-furniture"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Selected",
+        "heading": "Featured pieces",
+        "collection": "all",
+        "limit": 4,
+        "show_excerpt": true,
+        "link_label": "View collection",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "lifestyle": {
+      "type": "image-with-text",
+      "settings": {
+        "kicker": "The residence",
+        "heading": "Make every moment a masterpiece.",
+        "text": "<p>SAMORA ENTERTAINMENTS is for the room you furnish once and live with for years. Photographs set the mood. The product page states what you are actually buying.</p>",
+        "button_label": "View pool tables",
+        "button_link": "shopify://collections/pool-tables",
+        "bundled_photo": "lifestyle-room",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "why": {
+      "type": "why-choose",
+      "settings": {
+        "heading": "Why SAMORA",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "w1": {
+          "type": "feature",
+          "settings": {
+            "title": "Premium product selection",
+            "text": "<p>Eight collections, edited for private homes. Every listing is managed in Shopify, with the supplier\u2019s description and price.</p>"
+          }
+        },
+        "w2": {
+          "type": "feature",
+          "settings": {
+            "title": "Exceptional design",
+            "text": "<p>Pieces are presented as architecture: proportion, material and light. A game room should feel considered when nobody is playing.</p>"
+          }
+        },
+        "w3": {
+          "type": "feature",
+          "settings": {
+            "title": "Dedicated customer support",
+            "text": "<p>Large orders and difficult rooms start with a question. The enquiry on each product is answered by the store.</p>"
+          }
+        },
+        "w4": {
+          "type": "feature",
+          "settings": {
+            "title": "Reliable delivery partners",
+            "text": "<p>Manufacturers and distributors ship to the client. Threshold or white-glove service is stated only when that partner offers it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    "editorial": {
+      "type": "editorial",
+      "settings": {
+        "heading": "Rooms, considered",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "e1": {
+          "type": "feature",
+          "settings": {
+            "heading": "The ultimate arcade experience",
+            "text": "<p>Cabinets finished for a residence: upright, wall-mounted and made for more than one player.</p>",
+            "collection": "arcade-machines",
+            "bundled_photo": "lifestyle-arcade",
+            "link_label": "Explore collection"
+          }
+        },
+        "e2": {
+          "type": "feature",
+          "settings": {
+            "heading": "The art of the perfect game room",
+            "text": "<p>One anchoring piece, the right light, and furniture that knows when to be quiet.</p>",
+            "collection": "game-room-furniture",
+            "bundled_photo": "lifestyle-room",
+            "link_label": "Explore collection"
+          }
+        },
+        "e3": {
+          "type": "feature",
+          "settings": {
+            "heading": "Luxury pool table collection",
+            "text": "<p>Slate, convertible and tournament tables, specified for the room that will hold them.</p>",
+            "collection": "pool-tables",
+            "bundled_photo": "pool",
+            "link_label": "Explore collection"
+          }
+        },
+        "e4": {
+          "type": "feature",
+          "settings": {
+            "heading": "The poker room experience",
+            "text": "<p>Oval, round and casino-rail tables for a game that lasts the evening.</p>",
+            "collection": "poker-tables",
+            "bundled_photo": "lifestyle-poker",
+            "link_label": "Explore collection"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "kicker": "The house",
+        "heading": "More than a game. It\u2019s an experience.",
+        "text": "<p>SAMORA ENTERTAINMENTS presents premium game-room equipment and the furniture around it. Orders ship from the manufacturers and distributors we work with, directly to the address.</p>",
+        "button_label": "Read the story",
+        "button_link": "shopify://pages/about",
+        "bundled_photo": "detail-pool",
+        "image_second": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Client notes",
+        "text": "<p>We publish only verified purchase reviews. Add a Shopify reviews app and place its block in this section. Nothing here is invented praise.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Before you enquire",
+        "link_label": "All questions",
+        "link": "shopify://pages/faq",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Where do product specifications come from?",
+            "answer": "<p>From the product in Shopify: the description, the variants, and metafields you enter. The theme does not invent a dimension, a screen size or an inclusion.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How does shipping work?",
+            "answer": "<p>Orders are fulfilled supplier-direct to a United States address. Timing depends on the manufacturer and the piece. White-glove delivery is confirmed only when that supplier offers it.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need professional installation?",
+            "answer": "<p>Often, for slate tables, long shuffleboards, wall-mounted cabinets and some simulators. The product page states the requirement when it is known. If it is silent, ask before delivery day.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What warranty do I receive?",
+            "answer": "<p>The manufacturer\u2019s warranty, as written for that product. We help you open a claim. We do not add coverage the maker has not granted.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a table?",
+            "answer": "<p>Only when that product\u2019s supplier allows it. Custom sizes and special-order finishes are commonly final. Read the returns page, and ask if the listing does not say.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "The art of entertainment, delivered.",
+        "text": "Occasional notes on rooms, collections and pieces worth specifying. No manufactured urgency.",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "featured",
+    "lifestyle",
+    "why",
+    "editorial",
+    "story",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}
