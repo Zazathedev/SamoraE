@@ -5,6 +5,8 @@
     {%- if section.settings.text != blank -%}<p class="muted" style="margin-top:.8rem;max-width:36rem">{{ section.settings.text }}</p>{%- endif -%}
     <div class="grid-4" style="margin-top:2rem">
       {%- for collection in collections -%}
+        {%- capture from_label -%}{%- render 'from-price', collection: collection -%}{%- endcapture -%}
+        {%- assign from_label = from_label | strip -%}
         <article class="card">
           <a class="card__media" href="{{ collection.url }}">
             {%- if collection.image -%}
@@ -13,10 +15,12 @@
             {%- else -%}
               {% render 'bundled-photo', handle: collection.handle, kind: 'card', alt: collection.title %}
             {%- endif -%}
+            {%- if from_label != blank -%}<span class="card__price">{{ from_label }}</span>{%- endif -%}
           </a>
           <div class="card__body">
             <h2 class="serif" style="font-size:1.8rem"><a href="{{ collection.url }}">{{ collection.title }}</a></h2>
-            <p class="muted" style="margin-top:.4rem;font-size:.9rem">{{ collection.description | strip_html | truncate: 120 }}</p>
+            {%- if from_label != blank -%}<p class="price">{{ from_label }}</p>{%- endif -%}
+            <p class="muted" style="margin-top:.4rem;font-size:.9rem">{{ collection.description | strip_html | truncate: 90 }}</p>
             <a class="link-gold" href="{{ collection.url }}" style="display:inline-block;margin-top:.7rem">{{ 'collections.explore' | t }}</a>
           </div>
         </article>

@@ -21,6 +21,8 @@
         {%- endif -%}
         {%- assign url = col.url | default: block.settings.fallback_url -%}
         {%- assign photo_handle = col.handle | default: title | handleize -%}
+        {%- capture from_label -%}{%- render 'from-price', collection: col -%}{%- endcapture -%}
+        {%- assign from_label = from_label | strip -%}
         <article class="card" {{ block.shopify_attributes }}>
           <a class="card__media" href="{{ url | default: '#' }}">
             {%- if image != blank -%}
@@ -29,10 +31,12 @@
             {%- else -%}
               {% render 'bundled-photo', handle: photo_handle, kind: 'card', alt: title %}
             {%- endif -%}
+            {%- if from_label != blank -%}<span class="card__price">{{ from_label }}</span>{%- endif -%}
           </a>
           <div class="card__body">
             <h3><a href="{{ url | default: '#' }}">{{ title }}</a></h3>
-            {%- if text != blank -%}<p class="muted" style="margin-top:.45rem;font-size:.9rem">{{ text | strip_html | truncate: 140 }}</p>{%- endif -%}
+            {%- if from_label != blank -%}<p class="price">{{ from_label }}</p>{%- endif -%}
+            {%- if text != blank -%}<p class="muted" style="margin-top:.45rem;font-size:.9rem">{{ text | strip_html | truncate: 90 }}</p>{%- endif -%}
             <a class="link-gold" href="{{ url | default: '#' }}" style="display:inline-block;margin-top:.8rem">{{ block.settings.link_label }}</a>
           </div>
         </article>

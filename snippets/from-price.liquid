@@ -1,0 +1,13 @@
+{%- comment -%}
+  Lowest price in a collection. Outputs "From $X" or nothing.
+  Accepts: collection
+{%- endcomment -%}
+{%- if collection != blank and collection.products_count > 0 -%}
+  {%- assign from_price = collection.products.first.price -%}
+  {%- for product in collection.products limit: 24 -%}
+    {%- if product.price < from_price -%}
+      {%- assign from_price = product.price -%}
+    {%- endif -%}
+  {%- endfor -%}
+  From {{ from_price | money }}
+{%- endif -%}
