@@ -19,6 +19,16 @@
   {% endif %}
   {% render 'css-variables' %}
   {{ 'base.css' | asset_url | stylesheet_tag }}
+  <style>
+    .grid-2, .grid-4 { display: grid !important; width: 100% !important; align-items: start !important; }
+    .grid-2 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important; gap: 16px !important; }
+    .grid-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 16px !important; }
+    .card { display: flex !important; flex-direction: column !important; min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; background: #171717 !important; }
+    a.card__media { display: block !important; position: relative !important; width: 100% !important; height: 180px !important; max-height: 180px !important; overflow: hidden !important; flex: none !important; }
+    .card__media img { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 180px !important; max-width: none !important; object-fit: cover !important; }
+    .card__body { position: relative !important; z-index: 3 !important; background: #171717 !important; }
+    .card__price, .price { color: #e5cc96 !important; }
+  </style>
   <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
   {{ content_for_header }}
 </head>
