@@ -1,0 +1,95 @@
+<footer class="footer color-{{ section.settings.color_scheme }}">
+  <div class="page footer__grid">
+    <div>
+      {% render 'wordmark' %}
+      {%- if section.settings.tagline != blank -%}
+        <p class="muted" style="margin-top:1.2rem;max-width:18rem">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+      <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap">
+        {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
+        {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}">Facebook</a>{%- endif -%}
+        {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}">Pinterest</a>{%- endif -%}
+        {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}">YouTube</a>{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}">TikTok</a>{%- endif -%}
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h2 class="eyebrow">{{ block.settings.heading }}</h2>
+        <ul style="margin-top:1rem;display:grid;gap:.45rem">
+          {%- if block.type == 'menu' and block.settings.menu != blank -%}
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- elsif block.type == 'links' -%}
+            {%- for i in (1..8) -%}
+              {%- assign label_key = 'label_' | append: i -%}
+              {%- assign url_key = 'url_' | append: i -%}
+              {%- if block.settings[label_key] != blank -%}
+                <li><a href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.show_newsletter -%}
+    <div class="page" style="padding-bottom:2rem">
+      {% render 'newsletter-form', heading: section.settings.newsletter_heading %}
+    </div>
+  {%- endif -%}
+  <div class="page footer__base">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_note }}</p>
+    {%- if settings.brand_email != blank -%}<p><a href="mailto:{{ settings.brand_email }}">{{ settings.brand_email }}</a></p>{%- endif -%}
+    {%- if settings.brand_phone != blank -%}<p>{{ settings.brand_phone }}</p>{%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Luxury game room and home entertainment. Elevate your game. Redefine your space." },
+    { "type": "text", "id": "copyright_note", "label": "Copyright note", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": false },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "The art of entertainment, delivered." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Collections" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "The house" },
+        { "type": "text", "id": "label_1", "label": "Link 1 label", "default": "About" },
+        { "type": "url", "id": "url_1", "label": "Link 1" },
+        { "type": "text", "id": "label_2", "label": "Link 2 label", "default": "Contact" },
+        { "type": "url", "id": "url_2", "label": "Link 2" },
+        { "type": "text", "id": "label_3", "label": "Link 3 label", "default": "Shipping" },
+        { "type": "url", "id": "url_3", "label": "Link 3" },
+        { "type": "text", "id": "label_4", "label": "Link 4 label", "default": "Returns" },
+        { "type": "url", "id": "url_4", "label": "Link 4" },
+        { "type": "text", "id": "label_5", "label": "Link 5 label", "default": "Warranty" },
+        { "type": "url", "id": "url_5", "label": "Link 5" },
+        { "type": "text", "id": "label_6", "label": "Link 6 label", "default": "FAQ" },
+        { "type": "url", "id": "url_6", "label": "Link 6" },
+        { "type": "text", "id": "label_7", "label": "Link 7 label", "default": "Privacy" },
+        { "type": "url", "id": "url_7", "label": "Link 7" },
+        { "type": "text", "id": "label_8", "label": "Link 8 label", "default": "Terms" },
+        { "type": "url", "id": "url_8", "label": "Link 8" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Footer" }]
+}
+{% endschema %}

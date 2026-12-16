@@ -1,0 +1,119 @@
+<header class="header color-{{ section.settings.color_scheme }}" data-header>
+  <div class="page header__bar">
+    <button class="icon-btn menu-toggle" type="button" data-open="#MenuDrawer" aria-label="{{ 'general.menu' | t }}" aria-expanded="false">
+      {% render 'icons', name: 'menu' %}
+    </button>
+    {% render 'wordmark' %}
+    <div class="header__tools">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="{{ 'general.search' | t }}">{% render 'icons', name: 'search' %}</button>
+      <a class="icon-btn" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icons', name: 'account' %}</a>
+      <button class="icon-btn" type="button" data-open="#CartDrawer" aria-label="{{ 'general.cart' | t }}">
+        {% render 'icons', name: 'bag' %}
+        <span class="bag-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+  <nav class="page nav-desktop" aria-label="{{ 'general.menu' | t }}">
+    {%- if section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' and block.settings.label != blank -%}
+          <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </nav>
+  <div class="search-panel" id="SearchPanel">
+    <form class="page" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="HeaderSearch">{{ 'general.search' | t }}</label>
+      <input id="HeaderSearch" type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" data-predictive>
+      <button class="link-gold" type="submit">{{ 'general.search' | t }}</button>
+      <button type="button" data-search-toggle aria-label="{{ 'general.close' | t }}">{% render 'icons', name: 'close' %}</button>
+    </form>
+    <div class="page search-results" data-predictive-results></div>
+  </div>
+</header>
+
+<div class="drawer" id="MenuDrawer" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
+  <div class="drawer__head">
+    {% render 'wordmark' %}
+    <button class="icon-btn" type="button" data-close="#MenuDrawer" aria-label="{{ 'general.close' | t }}">{% render 'icons', name: 'close' %}</button>
+  </div>
+  <nav>
+    {%- if section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}
+        <a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' and block.settings.label != blank -%}
+          <a class="nav-link" href="{{ block.settings.url | default: '#' }}">{{ block.settings.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    <div class="drawer__sub">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'secondary' and block.settings.label != blank -%}
+          <a href="{{ block.settings.url | default: '#' }}">{{ block.settings.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </nav>
+</div>
+
+<div class="cart-overlay" id="CartDrawer">
+  <button type="button" data-close="#CartDrawer" aria-label="{{ 'general.close' | t }}" style="flex:1"></button>
+  <div class="cart" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
+    <div class="cart__head">
+      <h2 class="serif" style="font-size:2rem">{{ 'cart.title' | t }}</h2>
+      <button class="icon-btn" type="button" data-close="#CartDrawer" aria-label="{{ 'general.close' | t }}">{% render 'icons', name: 'close' %}</button>
+    </div>
+    <div class="cart__items" data-cart-items>
+      <p class="muted">{{ 'cart.empty' | t }}</p>
+    </div>
+    <div class="cart__foot">
+      <p style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="eyebrow">{{ 'cart.subtotal' | t }}</span>
+        <span class="serif" style="font-size:2rem" data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </p>
+      <p class="muted" style="margin:.6rem 0 1rem;font-size:.875rem">{{ section.settings.cart_note }}</p>
+      <a class="btn btn--full" href="{{ routes.cart_url }}">{{ 'cart.review' | t }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. If set, this menu replaces the link blocks below. Leave empty to edit links as blocks." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search the collection" },
+    { "type": "textarea", "id": "cart_note", "label": "Cart note", "default": "Shipping and tax are calculated in Shopify checkout." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Main link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Collection" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "secondary",
+      "name": "Secondary link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "About" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Header" }]
+}
+{% endschema %}
