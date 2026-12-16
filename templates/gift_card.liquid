@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_card.title' | t }} — {{ shop.name }}</title>
+  {{ content_for_header }}
+  {% render 'css-variables' %}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="color-scheme-1">
+  <main class="page section" style="text-align:center">
+    <h1 class="serif" style="font-size:3rem">{{ shop.name }}</h1>
+    <p class="eyebrow" style="margin-top:1rem">{{ 'gift_card.title' | t }}</p>
+    <p class="serif" style="font-size:3rem;margin-top:1rem">{{ gift_card.balance | money }}</p>
+    <p style="margin-top:1rem">{{ gift_card.code | format_code }}</p>
+    {%- if gift_card.pass_url -%}
+      <p style="margin-top:1rem"><a class="btn" href="{{ gift_card.pass_url }}">{{ 'gift_card.add' | t }}</a></p>
+    {%- endif -%}
+    <p style="margin-top:1.4rem"><a class="link-gold" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<div>
+  {%- if heading != blank -%}
+    <h2 class="serif" style="font-size:clamp(2.2rem,4vw,3.4rem)">{{ heading }}</h2>
+  {%- endif -%}
+  {%- if text != blank -%}
+    <p class="muted" style="margin-top:.8rem">{{ text }}</p>
+  {%- endif -%}
+  {% form 'customer', class: 'stack-form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    {%- if form.posted_successfully? -%}
+      <p class="form-success" role="status">{{ 'newsletter.success' | t }}</p>
+    {%- endif -%}
+    {{ form.errors | default_errors }}
+    <label class="visually-hidden" for="NewsletterEmail-{{ section.id | default: 'footer' }}">{{ 'newsletter.label' | t }}</label>
+    <input class="field" id="NewsletterEmail-{{ section.id | default: 'footer' }}" type="email" name="contact[email]" value="{{ form.email }}" required placeholder="{{ 'newsletter.label' | t }}" autocomplete="email">
+    <button class="btn" type="submit">{{ 'newsletter.submit' | t }}</button>
+  {% endform %}
+</div>

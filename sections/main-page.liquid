@@ -1,0 +1,19 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <article class="page prose">
+    {%- if section.settings.kicker != blank -%}<p class="eyebrow">{{ section.settings.kicker }}</p>{%- endif -%}
+    <h1 class="serif" style="font-size:clamp(2.8rem,6vw,4.6rem);margin-top:.4rem">{{ page.title }}</h1>
+    {%- if page.content != blank -%}
+      <div class="rte" style="margin-top:1.4rem">{{ page.content }}</div>
+    {%- endif -%}
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+<section class="news color-{{ section.settings.color_scheme }}">
+  <div class="page" style="padding:3.5rem 0">
+    {% render 'newsletter-form', heading: section.settings.heading, text: section.settings.text %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The art of entertainment, delivered." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Occasional notes on rooms, collections and pieces worth specifying. No manufactured urgency." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

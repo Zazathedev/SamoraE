@@ -1,0 +1,20 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page" style="text-align:center;padding:4rem 0">
+    <p class="eyebrow">404</p>
+    <h1 class="serif" style="font-size:clamp(2.8rem,6vw,4.8rem);margin-top:.6rem">{{ section.settings.heading }}</h1>
+    <p class="muted" style="margin:1rem auto 0;max-width:28rem">{{ section.settings.text }}</p>
+    <a class="btn" style="margin-top:1.5rem" href="{{ routes.root_url }}">{{ section.settings.button }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "This room does not exist." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The page may have moved. The collections have not." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Return home" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
