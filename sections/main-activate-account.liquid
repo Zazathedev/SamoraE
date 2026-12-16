@@ -1,0 +1,15 @@
+<section class="section account">
+  <div class="page prose">
+    <h1 class="serif" style="font-size:3.2rem">{{ 'customer.activate' | t }}</h1>
+    {% form 'activate_customer_password', class: 'stack-form' %}
+      {{ form.errors | default_errors }}
+      <input class="field" type="password" name="customer[password]" placeholder="{{ 'customer.password' | t }}" required>
+      <input class="field" type="password" name="customer[password_confirmation]" placeholder="{{ 'customer.password_confirm' | t }}" required>
+      <button class="btn" type="submit">{{ 'customer.activate' | t }}</button>
+      <button class="btn btn--ghost" type="submit" name="decline">{{ 'customer.decline' | t }}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Activate account", "settings": [] }
+{% endschema %}

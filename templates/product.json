@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "dimensions": {
+          "type": "spec",
+          "settings": {
+            "label": "Dimensions",
+            "metafield": "custom.dimensions"
+          }
+        },
+        "materials": {
+          "type": "spec",
+          "settings": {
+            "label": "Materials",
+            "metafield": "custom.materials"
+          }
+        },
+        "surface": {
+          "type": "spec",
+          "settings": {
+            "label": "Playing surface",
+            "metafield": "custom.playing_surface"
+          }
+        },
+        "capacity": {
+          "type": "spec",
+          "settings": {
+            "label": "Players or seating",
+            "metafield": "custom.capacity"
+          }
+        },
+        "power": {
+          "type": "spec",
+          "settings": {
+            "label": "Power",
+            "metafield": "custom.power"
+          }
+        },
+        "assembly": {
+          "type": "spec",
+          "settings": {
+            "label": "Assembly",
+            "metafield": "custom.assembly"
+          }
+        },
+        "included": {
+          "type": "spec",
+          "settings": {
+            "label": "Included",
+            "metafield": "custom.included"
+          }
+        }
+      },
+      "block_order": [
+        "dimensions",
+        "materials",
+        "surface",
+        "capacity",
+        "power",
+        "assembly",
+        "included"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    },
+    "apps": {
+      "type": "apps",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "apps"
+  ]
+}

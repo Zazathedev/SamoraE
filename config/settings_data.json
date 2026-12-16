@@ -1,0 +1,70 @@
+{
+  "current": {
+    "logo_line_1": "SAMORA",
+    "logo_line_2": "ENTERTAINMENTS",
+    "type_header_font": "playfair_display_n4",
+    "type_body_font": "inter_n4",
+    "page_width": 1440,
+    "default_scheme": "scheme-1",
+    "color_accent": "#C6A15B",
+    "color_accent_soft": "#E5CC96",
+    "color_muted": "#A5A5A5",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#090909",
+          "background_gradient": "",
+          "text": "#F5F1E8",
+          "button": "#C6A15B",
+          "button_label": "#090909",
+          "secondary_button_label": "#E5CC96",
+          "shadow": "#050505"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#050505",
+          "background_gradient": "",
+          "text": "#F5F1E8",
+          "button": "#C6A15B",
+          "button_label": "#090909",
+          "secondary_button_label": "#E5CC96",
+          "shadow": "#050505"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#171717",
+          "background_gradient": "",
+          "text": "#F5F1E8",
+          "button": "#C6A15B",
+          "button_label": "#090909",
+          "secondary_button_label": "#E5CC96",
+          "shadow": "#050505"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#F5F1E8",
+          "background_gradient": "",
+          "text": "#171717",
+          "button": "#171717",
+          "button_label": "#F5F1E8",
+          "secondary_button_label": "#171717",
+          "shadow": "#171717"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#FFFFFF",
+          "background_gradient": "",
+          "text": "#171717",
+          "button": "#C6A15B",
+          "button_label": "#090909",
+          "secondary_button_label": "#171717",
+          "shadow": "#171717"
+        }
+      }
+    }
+  }
+}

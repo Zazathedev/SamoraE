@@ -1,0 +1,9 @@
+<a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+  {%- if settings.logo != blank -%}
+    {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, widths: '160, 240, 400', loading: 'eager' }}
+  {%- else -%}
+    <span class="wordmark__name">{{ settings.logo_line_1 | escape }}</span>
+    <span class="wordmark__rule" aria-hidden="true"></span>
+    <span class="wordmark__sub">{{ settings.logo_line_2 | escape }}</span>
+  {%- endif -%}
+</a>
