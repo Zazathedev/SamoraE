@@ -1,0 +1,55 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page">
+    <h1 class="serif" style="font-size:clamp(3rem,6vw,4.8rem)">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <p class="muted" style="margin-top:1rem">{{ 'cart.empty' | t }}</p>
+      <a class="btn" style="margin-top:1.4rem" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      {% form 'cart', cart %}
+        <div class="layout" style="margin-top:2rem">
+          <div style="grid-column:1 / -2">
+            <ul style="border-top:1px solid rgb(198 161 91 / 0.35)">
+              {%- for item in cart.items -%}
+                <li style="display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:1.2rem 0;border-bottom:1px solid rgb(198 161 91 / 0.35)">
+                  <a href="{{ item.url }}">
+                    {%- if item.image -%}
+                      {%- assign line_alt = item.image.alt | default: item.product.title -%}
+                      {{ item.image | image_url: width: 240 | image_tag: alt: line_alt, loading: 'lazy' }}
+                    {%- endif -%}
+                  </a>
+                  <div>
+                    <a class="serif" style="font-size:1.7rem" href="{{ item.url }}">{{ item.product.title }}</a>
+                    {%- unless item.product.has_only_default_variant -%}<p class="muted">{{ item.variant.title }}</p>{%- endunless -%}
+                    <p style="margin-top:.3rem">{{ item.final_line_price | money }}</p>
+                    <label class="visually-hidden" for="Updates-{{ item.key }}">{{ 'products.quantity' | t }}</label>
+                    <input class="qty" id="Updates-{{ item.key }}" type="number" name="updates[]" min="0" value="{{ item.quantity }}" style="margin-top:.5rem">
+                    <a class="muted" href="{{ item.url_to_remove }}" style="margin-left:.6rem">{{ 'cart.remove' | t }}</a>
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          <aside class="note">
+            <h2 class="serif" style="font-size:2rem">{{ 'cart.summary' | t }}</h2>
+            <p style="display:flex;justify-content:space-between;margin-top:1rem"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></p>
+            <label class="eyebrow" for="CartNote" style="display:block;margin-top:1rem">{{ 'cart.note_label' | t }}</label>
+            <textarea class="field" id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+            <p class="muted" style="margin:.7rem 0;font-size:.875rem">{{ section.settings.note }}</p>
+            <button class="btn btn--full" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+            <button class="btn btn--ghost btn--full" type="submit" style="margin-top:.5rem">{{ 'cart.update' | t }}</button>
+          </aside>
+        </div>
+      {% endform %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "textarea", "id": "note", "label": "Checkout note", "default": "Shipping and tax are calculated in Shopify checkout. Payment is collected by Shopify, not on this page." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
