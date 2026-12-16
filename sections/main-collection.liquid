@@ -1,0 +1,138 @@
+<section class="banner color-{{ section.settings.color_scheme }}">
+  {%- assign banner = section.settings.image | default: collection.image -%}
+  <div class="banner__media">
+    {%- if banner != blank -%}
+      {{ banner | image_url: width: 2400 | image_tag: alt: banner.alt, widths: '800, 1400, 2400', sizes: '100vw', loading: 'eager' }}
+    {%- else -%}
+      {% render 'bundled-photo', handle: collection.handle, kind: 'wide', alt: collection.title, class: 'cover', loading: 'eager', fetchpriority: 'high' %}
+    {%- endif -%}
+  </div>
+  <div class="banner__shade"></div>
+  <div class="page banner__content">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ routes.collections_url }}">{{ 'general.collections' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ collection.title }}</span>
+    </nav>
+    <h1 class="serif" style="font-size:clamp(3rem,6vw,5.2rem)">{{ collection.title }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="rte" style="max-width:40rem;margin-top:1rem">{{ section.settings.intro }}</div>
+    {%- elsif collection.description != blank -%}
+      <div class="rte" style="max-width:40rem;margin-top:1rem">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page layout">
+    <aside class="filters">
+      <h2 class="eyebrow">{{ 'collections.filter' | t }}</h2>
+      <form id="CollectionFilters" method="get">
+        {%- for filter in collection.filters -%}
+          <details {% if filter.active_values.size > 0 %}open{% endif %}>
+            <summary>{{ filter.label }}</summary>
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                <div style="display:grid;gap:.4rem;margin-top:.5rem">
+                  <label class="visually-hidden" for="Filter-{{ filter.label | handle }}-min">{{ 'collections.from' | t }}</label>
+                  <input class="field" id="Filter-{{ filter.label | handle }}-min" name="{{ filter.min_value.param_name }}" type="number" inputmode="decimal" min="0" placeholder="0"
+                    {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}>
+                  <label class="visually-hidden" for="Filter-{{ filter.label | handle }}-max">{{ 'collections.to' | t }}</label>
+                  <input class="field" id="Filter-{{ filter.label | handle }}-max" name="{{ filter.max_value.param_name }}" type="number" inputmode="decimal" min="0" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}>
+                </div>
+              {%- else -%}
+                <ul style="margin-top:.5rem;display:grid;gap:.35rem">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label>
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                        {{ value.label }} <span class="muted">({{ value.count }})</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </details>
+        {%- endfor -%}
+        <button class="btn btn--full" style="margin-top:1rem" type="submit">{{ 'collections.apply' | t }}</button>
+        {%- if collection.filters -%}
+          {%- assign any_active = false -%}
+          {%- for filter in collection.filters -%}
+            {%- if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value -%}{% assign any_active = true %}{% endif -%}
+          {%- endfor -%}
+          {%- if any_active -%}<a class="link-gold" style="display:inline-block;margin-top:.7rem" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>{%- endif -%}
+        {%- endif -%}
+      </form>
+    </aside>
+    <div>
+      {% paginate collection.products by section.settings.per_page %}
+        <div class="toolbar">
+          <p class="muted">{{ 'collections.count' | t: count: collection.products_count }}</p>
+          <label>
+            <span class="eyebrow">{{ 'collections.sort' | t }}</span>
+            <select class="field" name="sort_by" form="CollectionFilters" aria-label="{{ 'collections.sort' | t }}" onchange="this.form.submit()">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </div>
+        {%- if collection.products.size == 0 -%}
+          <p class="muted">{{ 'collections.empty' | t }}</p>
+        {%- else -%}
+          <div class="grid-2">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product, show_excerpt: true %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {%- else -%}
+                <span class="{% if part.title == paginate.current_page %}current{% endif %}" {% if part.title == paginate.current_page %}aria-current="page"{% endif %}>{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.editorial_heading != blank or section.settings.editorial_text != blank -%}
+  <section class="section color-{{ section.settings.color_scheme }}">
+    <div class="page split">
+      {%- if collection.image != blank -%}
+        {{ collection.image | image_url: width: 1400 | image_tag: alt: collection.image.alt, loading: 'lazy', widths: '600, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw' }}
+      {%- else -%}
+        {% render 'bundled-photo', handle: collection.handle, kind: 'card', alt: collection.title %}
+      {%- endif -%}
+      <div>
+        <h2 class="serif" style="font-size:clamp(2.2rem,4vw,3.4rem)">{{ section.settings.editorial_heading }}</h2>
+        <div class="rte muted" style="margin-top:1rem">{{ section.settings.editorial_text }}</div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner image", "info": "Optional. Uses the collection image when empty." },
+    { "type": "richtext", "id": "intro", "label": "Intro override", "info": "Optional. Uses the collection description when empty." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 2, "default": 12 },
+    { "type": "text", "id": "editorial_heading", "label": "Editorial heading" },
+    { "type": "richtext", "id": "editorial_text", "label": "Editorial text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
