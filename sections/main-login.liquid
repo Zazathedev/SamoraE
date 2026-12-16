@@ -1,0 +1,25 @@
+<section class="section account">
+  <div class="page prose">
+    <h1 class="serif" style="font-size:3.4rem">{{ 'customer.login' | t }}</h1>
+    {% form 'customer_login', class: 'stack-form' %}
+      {{ form.errors | default_errors }}
+      <label class="visually-hidden" for="CustomerEmail">{{ 'contact.email' | t }}</label>
+      <input class="field" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" placeholder="{{ 'contact.email' | t }}" required>
+      <label class="visually-hidden" for="CustomerPassword">{{ 'customer.password' | t }}</label>
+      <input class="field" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" placeholder="{{ 'customer.password' | t }}">
+      <button class="btn" type="submit">{{ 'customer.sign_in' | t }}</button>
+      <a class="link-gold" href="#recover">{{ 'customer.forgot' | t }}</a>
+    {% endform %}
+    <p style="margin-top:1rem"><a href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a></p>
+    <h2 id="recover" class="serif" style="font-size:2rem;margin-top:2rem">{{ 'customer.recover' | t }}</h2>
+    {% form 'recover_customer_password', class: 'stack-form' %}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p class="form-success">{{ 'customer.recover_success' | t }}</p>{%- endif -%}
+      <input class="field" type="email" name="email" placeholder="{{ 'contact.email' | t }}" required>
+      <button class="btn" type="submit">{{ 'customer.recover_submit' | t }}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

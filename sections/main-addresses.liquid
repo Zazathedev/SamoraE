@@ -1,0 +1,27 @@
+<section class="section account">
+  <div class="page">
+    <h1 class="serif" style="font-size:3.2rem">{{ 'customer.addresses' | t }}</h1>
+    <p><a class="link-gold" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a></p>
+    {%- for address in customer.addresses -%}
+      <div class="note" style="margin-top:1rem">
+        {{ address | format_address }}
+        {%- if address == customer.default_address -%}<p class="eyebrow" style="margin-top:.4rem">{{ 'customer.default' | t }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+    <h2 class="serif" style="font-size:2rem;margin-top:2rem">{{ 'customer.new_address' | t }}</h2>
+    {% form 'customer_address', customer.new_address, class: 'stack-form' %}
+      {{ form.errors | default_errors }}
+      <input class="field" name="address[first_name]" placeholder="{{ 'customer.first_name' | t }}">
+      <input class="field" name="address[last_name]" placeholder="{{ 'customer.last_name' | t }}">
+      <input class="field" name="address[address1]" placeholder="{{ 'customer.address1' | t }}">
+      <input class="field" name="address[address2]" placeholder="{{ 'customer.address2' | t }}">
+      <input class="field" name="address[city]" placeholder="{{ 'customer.city' | t }}">
+      <input class="field" name="address[zip]" placeholder="{{ 'customer.zip' | t }}">
+      <input class="field" name="address[phone]" placeholder="{{ 'customer.phone' | t }}">
+      <button class="btn" type="submit">{{ 'customer.save' | t }}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

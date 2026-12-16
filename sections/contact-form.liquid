@@ -1,0 +1,44 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page" style="display:grid;gap:2rem">
+    <div class="prose">
+      <p class="eyebrow">{{ section.settings.kicker }}</p>
+      <h1 class="serif" style="font-size:clamp(2.8rem,6vw,4.6rem);margin-top:.4rem">{{ section.settings.heading | default: page.title }}</h1>
+      {%- if section.settings.text != blank -%}<div class="rte muted" style="margin-top:1rem">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if page.content != blank -%}<div class="rte" style="margin-top:1rem">{{ page.content }}</div>{%- endif -%}
+      <ul style="margin-top:1.2rem;display:grid;gap:.35rem" class="muted">
+        {%- if settings.brand_email != blank -%}<li><a href="mailto:{{ settings.brand_email }}">{{ settings.brand_email }}</a></li>{%- endif -%}
+        {%- if settings.brand_phone != blank -%}<li>{{ settings.brand_phone }}</li>{%- endif -%}
+        {%- if settings.brand_address != blank -%}<li style="white-space:pre-line">{{ settings.brand_address }}</li>{%- endif -%}
+        {%- if settings.brand_email == blank and settings.brand_phone == blank and settings.brand_address == blank -%}
+          <li>{{ 'contact.placeholder' | t }}</li>
+        {%- endif -%}
+      </ul>
+    </div>
+    {% form 'contact', class: 'stack-form' %}
+      {%- if form.posted_successfully? -%}<p class="form-success" role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+      {{ form.errors | default_errors }}
+      <label class="visually-hidden" for="ContactName">{{ 'contact.name' | t }}</label>
+      <input class="field" id="ContactName" name="contact[name]" type="text" placeholder="{{ 'contact.name' | t }}" required>
+      <label class="visually-hidden" for="ContactEmail">{{ 'contact.email' | t }}</label>
+      <input class="field" id="ContactEmail" name="contact[email]" type="email" placeholder="{{ 'contact.email' | t }}" required>
+      <label class="visually-hidden" for="ContactTopic">{{ 'contact.topic' | t }}</label>
+      <input class="field" id="ContactTopic" name="contact[topic]" type="text" placeholder="{{ 'contact.topic' | t }}">
+      <label class="visually-hidden" for="ContactBody">{{ 'contact.message' | t }}</label>
+      <textarea class="field" id="ContactBody" name="contact[body]" rows="6" placeholder="{{ 'contact.message' | t }}" required></textarea>
+      <button class="btn" type="submit">{{ 'contact.send' | t }}</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "SAMORA ENTERTAINMENTS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>For product questions, delivery access and large orders. Include the product name, your city, and the room you are furnishing.</p>" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

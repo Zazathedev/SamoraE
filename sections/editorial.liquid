@@ -1,0 +1,58 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="serif" style="font-size:clamp(2.4rem,5vw,4rem)">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="editorial" style="margin-top:2rem">
+      {%- for block in section.blocks -%}
+        <article class="{% cycle '', 'flip' %}" {{ block.shopify_attributes }}>
+          <div>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: alt: block.settings.image.alt, loading: 'lazy', widths: '700, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
+            {%- elsif block.settings.collection != blank and block.settings.collection.image != blank -%}
+              {{ block.settings.collection.image | image_url: width: 1600 | image_tag: alt: block.settings.collection.image.alt, loading: 'lazy', widths: '700, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
+            {%- else -%}
+              {%- assign photo_handle = block.settings.bundled_photo | default: block.settings.collection.handle -%}
+              {% render 'bundled-photo', handle: photo_handle, kind: 'wide', alt: block.settings.heading %}
+            {%- endif -%}
+          </div>
+          <div>
+            <h3 class="serif" style="font-size:clamp(2rem,4vw,3.2rem)">{{ block.settings.heading }}</h3>
+            {%- if block.settings.text != blank -%}<div class="rte muted" style="margin-top:.8rem">{{ block.settings.text }}</div>{%- endif -%}
+            {%- assign href = block.settings.link -%}
+            {%- if href == blank and block.settings.collection != blank -%}{% assign href = block.settings.collection.url %}{% endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="link-gold" style="display:inline-block;margin-top:1rem" href="{{ href | default: '#' }}">{{ block.settings.link_label }}</a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial features",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Rooms, considered" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "bundled_photo", "label": "Bundled photograph", "info": "Shown until you choose an image or the collection has one. Example: lifestyle-arcade" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "The ultimate arcade experience" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Cabinets finished for a residence.</p>" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore collection" },
+        { "type": "url", "id": "link", "label": "Link override" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Editorial features" }]
+}
+{% endschema %}
