@@ -1,0 +1,38 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page">
+    <p class="eyebrow">{{ section.settings.kicker }}</p>
+    <h1 class="serif" style="font-size:clamp(2.8rem,6vw,4.6rem);margin-top:.4rem">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="muted" style="margin-top:.8rem;max-width:36rem">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="grid-4" style="margin-top:2rem">
+      {%- for collection in collections -%}
+        <article class="card">
+          <a class="card__media" href="{{ collection.url }}">
+            {%- if collection.image -%}
+              {%- assign col_alt = collection.image.alt | default: collection.title -%}
+              {{ collection.image | image_url: width: 800 | image_tag: alt: col_alt, loading: 'lazy', widths: '400, 800' }}
+            {%- else -%}
+              {% render 'bundled-photo', handle: collection.handle, kind: 'card', alt: collection.title %}
+            {%- endif -%}
+          </a>
+          <div class="card__body">
+            <h2 class="serif" style="font-size:1.8rem"><a href="{{ collection.url }}">{{ collection.title }}</a></h2>
+            <p class="muted" style="margin-top:.4rem;font-size:.9rem">{{ collection.description | strip_html | truncate: 120 }}</p>
+            <a class="link-gold" href="{{ collection.url }}" style="display:inline-block;margin-top:.7rem">{{ 'collections.explore' | t }}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list page",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "All collections" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Eight collections. One standard: the piece, described as the supplier builds it." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

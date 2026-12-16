@@ -1,0 +1,41 @@
+<article class="section color-{{ section.settings.color_scheme }}">
+  <div class="page prose">
+    <p class="eyebrow">{{ blog.title }}</p>
+    <h1 class="serif" style="font-size:clamp(2.6rem,5vw,4.4rem);margin-top:.4rem">{{ article.title }}</h1>
+    <p class="muted" style="margin-top:.6rem">{{ article.published_at | date: format: 'month_day_year' }}</p>
+    {%- if article.image -%}
+      {{ article.image | image_url: width: 1800 | image_tag: alt: article.image.alt, loading: 'lazy', widths: '700, 1200, 1800', sizes: '100vw' }}
+    {%- endif -%}
+    <div class="rte" style="margin-top:1.4rem">{{ article.content }}</div>
+    {%- if blog.comments_enabled? -%}
+      <div style="margin-top:2rem">
+        <h2 class="serif" style="font-size:2rem">{{ 'blog.comments' | t }}</h2>
+        {% paginate article.comments by 10 %}
+          {%- for comment in article.comments -%}
+            <div style="border-top:1px solid rgb(198 161 91 / 0.35);padding:.8rem 0">
+              <p>{{ comment.author }}</p>
+              <div class="rte">{{ comment.content }}</div>
+            </div>
+          {%- endfor -%}
+        {% endpaginate %}
+        {% form 'new_comment', article, class: 'stack-form' %}
+          {{ form.errors | default_errors }}
+          {%- if form.posted_successfully? -%}<p class="form-success">{{ 'blog.comment_success' | t }}</p>{%- endif -%}
+          <input class="field" type="text" name="comment[author]" placeholder="{{ 'contact.name' | t }}" required>
+          <input class="field" type="email" name="comment[email]" placeholder="{{ 'contact.email' | t }}" required>
+          <textarea class="field" name="comment[body]" rows="4" placeholder="{{ 'contact.message' | t }}" required></textarea>
+          <button class="btn" type="submit">{{ 'blog.comment_submit' | t }}</button>
+        {% endform %}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

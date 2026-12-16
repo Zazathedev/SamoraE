@@ -1,0 +1,40 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page">
+    <p class="eyebrow">{{ section.settings.kicker }}</p>
+    <h1 class="serif" style="font-size:clamp(2.8rem,6vw,4.6rem);margin-top:.4rem">{{ blog.title }}</h1>
+    {% paginate blog.articles by section.settings.per_page %}
+      {%- if blog.articles.size == 0 -%}
+        <p class="muted" style="margin-top:1.2rem">{{ 'blog.empty' | t }}</p>
+      {%- endif -%}
+      <div style="margin-top:2rem;display:grid;gap:2rem">
+        {%- for article in blog.articles -%}
+          <article style="display:grid;gap:1rem;border-bottom:1px solid rgb(198 161 91 / 0.35);padding-bottom:1.5rem">
+            {%- if article.image -%}
+              <a href="{{ article.url }}">{{ article.image | image_url: width: 1400 | image_tag: alt: article.image.alt, loading: 'lazy', widths: '600, 1000, 1400', sizes: '100vw' }}</a>
+            {%- endif -%}
+            <p class="muted">{{ article.published_at | date: format: 'month_day_year' }}</p>
+            <h2 class="serif" style="font-size:2.4rem"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+            <p class="muted">{{ article.excerpt_or_content | strip_html | truncate: 180 }}</p>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Journal" },
+    { "type": "range", "id": "per_page", "min": 3, "max": 12, "step": 1, "default": 6, "label": "Articles per page" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

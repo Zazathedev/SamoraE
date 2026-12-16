@@ -1,0 +1,72 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "tagline": "Luxury game room and home entertainment. Elevate your game. Redefine your space.",
+        "copyright_note": "All rights reserved.",
+        "show_newsletter": false,
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "collections": {
+          "type": "links",
+          "settings": {
+            "heading": "Collections",
+            "label_1": "Arcade Machines",
+            "url_1": "shopify://collections/arcade-machines",
+            "label_2": "Pool Tables",
+            "url_2": "shopify://collections/pool-tables",
+            "label_3": "Poker Tables",
+            "url_3": "shopify://collections/poker-tables",
+            "label_4": "Shuffleboard Tables",
+            "url_4": "shopify://collections/shuffleboard-tables",
+            "label_5": "Foosball Tables",
+            "url_5": "shopify://collections/foosball-tables",
+            "label_6": "Air Hockey Tables",
+            "url_6": "shopify://collections/air-hockey-tables",
+            "label_7": "Racing Simulators",
+            "url_7": "shopify://collections/racing-simulators",
+            "label_8": "Game Room Furniture",
+            "url_8": "shopify://collections/game-room-furniture"
+          }
+        },
+        "house": {
+          "type": "links",
+          "settings": {
+            "heading": "The house",
+            "label_1": "About",
+            "url_1": "shopify://pages/about",
+            "label_2": "Contact",
+            "url_2": "shopify://pages/contact",
+            "label_3": "Journal",
+            "url_3": "/blogs/journal",
+            "label_4": "Shipping",
+            "url_4": "shopify://pages/shipping-policy",
+            "label_5": "Returns",
+            "url_5": "shopify://pages/returns-and-refunds",
+            "label_6": "Warranty",
+            "url_6": "shopify://pages/warranty",
+            "label_7": "Assembly",
+            "url_7": "shopify://pages/assembly",
+            "label_8": "FAQ",
+            "url_8": "shopify://pages/faq",
+            "label_9": "Privacy",
+            "url_9": "shopify://pages/privacy-policy",
+            "label_10": "Terms",
+            "url_10": "shopify://pages/terms-of-service"
+          }
+        }
+      },
+      "block_order": [
+        "collections",
+        "house"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

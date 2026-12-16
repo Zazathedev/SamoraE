@@ -1,0 +1,42 @@
+<section class="hero color-{{ section.settings.color_scheme }}">
+  <div class="hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: alt: section.settings.image.alt, widths: '800, 1400, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
+    {%- else -%}
+      {% render 'bundled-photo', handle: 'hero', kind: 'wide', alt: section.settings.heading, class: 'cover', loading: 'eager', fetchpriority: 'high' %}
+    {%- endif -%}
+  </div>
+  <div class="hero__shade"></div>
+  <div class="page hero__content">
+    {%- if section.settings.kicker != blank -%}<p class="eyebrow">{{ section.settings.kicker }}</p>{%- endif -%}
+    <h1 class="display">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="lede">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="actions">
+      {%- if section.settings.button_label != blank -%}
+        <a class="btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.second_label != blank -%}
+        <a class="btn btn--ghost" href="{{ section.settings.second_link | default: '#' }}">{{ section.settings.second_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Luxury game room & home entertainment" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Entertainment, elevated." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Transform your home into an extraordinary entertainment destination with premium game-room collections designed for unforgettable experiences." },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Explore collections" },
+    { "type": "url", "id": "button_link", "label": "Primary link" },
+    { "type": "text", "id": "second_label", "label": "Secondary button", "default": "Discover SAMORA" },
+    { "type": "url", "id": "second_link", "label": "Secondary link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,73 @@
+{% comment %}
+  Photograph shipped inside the theme. Used when a merchant has not
+  chosen an image and the Shopify collection has no image yet.
+  Accepts: handle, kind (card | wide), alt, class, loading, fetchpriority
+{% endcomment %}
+{% liquid
+  assign photo_file = ''
+  assign photo_kind = kind | default: 'wide'
+  case handle
+    when 'arcade-machines'
+      if photo_kind == 'wide'
+        assign photo_file = 'lifestyle-arcade.jpg'
+      else
+        assign photo_file = 'arcade.jpg'
+      endif
+    when 'pool-tables'
+      if photo_kind == 'wide'
+        assign photo_file = 'detail-pool.jpg'
+      else
+        assign photo_file = 'pool.jpg'
+      endif
+    when 'pool'
+      assign photo_file = 'pool.jpg'
+    when 'poker-tables'
+      if photo_kind == 'wide'
+        assign photo_file = 'lifestyle-poker.jpg'
+      else
+        assign photo_file = 'poker.jpg'
+      endif
+    when 'shuffleboard-tables'
+      assign photo_file = 'shuffleboard.jpg'
+    when 'foosball-tables'
+      assign photo_file = 'foosball.jpg'
+    when 'air-hockey-tables'
+      assign photo_file = 'air-hockey.jpg'
+    when 'racing-simulators'
+      assign photo_file = 'racing.jpg'
+    when 'game-room-furniture'
+      if photo_kind == 'wide'
+        assign photo_file = 'lifestyle-room.jpg'
+      else
+        assign photo_file = 'furniture.jpg'
+      endif
+    when 'hero'
+      assign photo_file = 'hero.jpg'
+    when 'detail-pool'
+      assign photo_file = 'detail-pool.jpg'
+    when 'lifestyle-room'
+      assign photo_file = 'lifestyle-room.jpg'
+    when 'lifestyle-arcade'
+      assign photo_file = 'lifestyle-arcade.jpg'
+    when 'lifestyle-poker'
+      assign photo_file = 'lifestyle-poker.jpg'
+  endcase
+  if photo_kind == 'card'
+    assign photo_width = 1200
+    assign photo_height = 900
+  else
+    assign photo_width = 1600
+    assign photo_height = 1000
+  endif
+%}
+{%- if photo_file != blank -%}
+<img
+  src="{{ photo_file | asset_url }}"
+  alt="{{ alt | escape }}"
+  class="{{ class }}"
+  width="{{ photo_width }}"
+  height="{{ photo_height }}"
+  loading="{{ loading | default: 'lazy' }}"
+  {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+>
+{%- endif -%}

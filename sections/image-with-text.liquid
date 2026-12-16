@@ -1,0 +1,37 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page split">
+    <div {% if section.settings.image_second %}style="order:2"{% endif %}>
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: alt: section.settings.image.alt, loading: 'lazy', widths: '600, 1000, 1600', sizes: '(min-width: 750px) 50vw, 100vw', class: 'media-frame' }}
+      {%- else -%}
+        {% render 'bundled-photo', handle: section.settings.bundled_photo, kind: 'wide', alt: section.settings.heading, class: 'media-frame' %}
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.kicker != blank -%}<p class="eyebrow">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="serif" style="font-size:clamp(2.4rem,5vw,4rem);margin-top:.4rem">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte muted" style="margin-top:1rem">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="btn" style="margin-top:1.4rem" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "bundled_photo", "label": "Bundled photograph", "info": "Shown until you choose an image. Use lifestyle-room, detail-pool, lifestyle-arcade or lifestyle-poker.", "default": "lifestyle-room" },
+    { "type": "checkbox", "id": "image_second", "label": "Place image second", "default": false },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The residence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make every moment a masterpiece." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>SAMORA ENTERTAINMENTS is for the room you furnish once and live with for years. Photographs set the mood. The product page states what you are actually buying.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View pool tables" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}
