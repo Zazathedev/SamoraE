@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Policy"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Privacy policy",
+        "text": "<p>This is a starter policy for a United States Shopify store. Have it reviewed. It is not legal advice.</p><h2>What we collect</h2><p>When you buy, subscribe or write to us, Shopify and this store collect the details needed to fulfill that request: name, email, shipping address and the order itself. Payment card numbers are entered on Shopify checkout. This theme does not store card numbers.</p><p>If you use a reviews, email or analytics app, those providers receive what their own notices describe.</p><h2>How it is used</h2><p>Order information is used to fulfill, deliver and support the purchase, including sharing the necessary details with the manufacturer or distributor who ships the piece. Newsletter addresses are used only for the messages you asked for.</p><p>We do not sell personal information. If that changes, this page changes first.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

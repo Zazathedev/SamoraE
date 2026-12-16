@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Policy"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Warranty",
+        "text": "<p>Warranty terms belong to the manufacturer of each piece. SAMORA ENTERTAINMENTS helps you reach the correct channel. We do not invent coverage a supplier has not granted.</p><h2>What is covered</h2><p>Coverage, duration and exclusions are stated on the product when the supplier has provided them, and in the documents that ship with the piece. Frames, playing surfaces, electronics and upholstery are often covered differently.</p><p>Wear from ordinary play, moving a table after installation, and damage from an unsuitable room are commonly excluded.</p><h2>How to make a claim</h2><p>Write with the order number, the product name, a short description and photographs. We forward eligible claims to the manufacturer. Response time is theirs. We will tell you who is handling it.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

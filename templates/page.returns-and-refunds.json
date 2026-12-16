@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Policy"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Returns and refunds",
+        "text": "<p>Large, made-to-order and supplier-direct pieces are not ordinary parcels. Edit this page to match each supplier.</p><h2>Eligibility</h2><p>Return eligibility depends on the product and the manufacturer. Custom finishes, cut sizes and special-order cloth or felt are commonly final sale. Standard pieces may be returnable only if unused, in original packaging, and within the window the supplier allows.</p><p>We do not advertise a blanket free-return promise. If a listing is returnable, the product page will say so.</p><h2>How a return starts</h2><p>Contact support with the order number and photographs before shipping anything back. Unauthorised returns can be refused. Refunds, when approved, return to the original payment method after the supplier confirms receipt and condition. Outbound freight is rarely refundable once a crate has shipped.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

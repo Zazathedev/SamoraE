@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Policy"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Terms of service",
+        "text": "<p>A starter agreement for shopping with SAMORA ENTERTAINMENTS. Edit it to match your suppliers, and have counsel review it before you rely on it. It is not legal advice.</p><h2>Orders</h2><p>An order is accepted when Shopify confirms payment and the supplier can fulfill the configuration you selected. If a piece cannot be supplied as described, you will be told and refunded for that piece rather than substituted in silence.</p><p>Prices are shown in United States dollars before checkout. Taxes and shipping, when they apply, are calculated in Shopify checkout.</p><h2>The product you receive</h2><p>Wood, cloth, felt and leather vary. Photographs describe character. The binding description is the text, variants and specifications on the product at the time you order.</p><p>Nothing on this page limits a right you have under United States consumer law that cannot be limited.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

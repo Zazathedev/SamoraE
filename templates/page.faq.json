@@ -1,0 +1,73 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "FAQ"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Questions, answered plainly",
+        "text": "<p>Specifications, delivery, installation, warranty, returns and how to reach a person. The questions below are editable blocks. Add the ones your suppliers actually answer.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions",
+        "link_label": ""
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Where do product specifications come from?",
+            "answer": "<p>From the product in Shopify: the description, the variants, and metafields you enter. The theme does not invent a dimension, a screen size or an inclusion.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How does shipping work?",
+            "answer": "<p>Orders are fulfilled supplier-direct to a United States address. Timing depends on the manufacturer and the piece. White-glove delivery is confirmed only when that supplier offers it.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need professional installation?",
+            "answer": "<p>Often, for slate tables, long shuffleboards, wall-mounted cabinets and some simulators. The product page states the requirement when it is known. If it is silent, ask before delivery day.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What warranty do I receive?",
+            "answer": "<p>The manufacturer\u2019s warranty, as written for that product. We help you open a claim. We do not add coverage the maker has not granted.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a table?",
+            "answer": "<p>Only when that product\u2019s supplier allows it. Custom sizes and special-order finishes are commonly final. Read the returns page, and ask if the listing does not say.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "copy",
+    "faq"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Guide"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Assembly and installation",
+        "text": "<p>Assembly is not the same for a chair and a slate table. Follow the guide that arrives with your piece. This page is orientation, not a substitute for the manufacturer\u2019s instructions.</p><h2>Before the crate arrives</h2><p>Measure doors, turns and the final floor. Protect the path. Confirm the floor is level enough for the piece you ordered. A billiard table installed on a surface that moves will never play truly.</p><p>Slate, glass and wall-mounted cabinets are not a casual weekend unless the manufacturer explicitly says they are. When professional installation is required, it is noted on the product.</p><h2>During assembly</h2><p>Use the hardware in the crate. Do not substitute fasteners. Do not drag a cabinet across stone. Keep packaging until you have inspected every component. If a part is missing, stop and contact support.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

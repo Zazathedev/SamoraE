@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "Policy"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Shipping and delivery",
+        "text": "<p>Most pieces ship from the manufacturer or distributor directly to the delivery address in the United States. This is a working policy. Edit it to match the agreements you actually have.</p><h2>How delivery works</h2><p>Fulfillment is supplier-direct. Transit time depends on the maker, the piece and the destination. A slate table and a chair do not travel the same way, so we do not publish one nationwide promise.</p><p>Where a supplier offers white-glove or threshold delivery, it is stated on the product or confirmed in writing before checkout. Tell us about stairs, a gate or a loading dock before the order is released.</p><h2>Receiving</h2><p>Inspect crates on arrival and note visible damage with the carrier. Report concealed damage as soon as it is found, with photographs. Do not assemble a damaged piece and then decide. Freight that cannot be received on the scheduled day may incur a redelivery charge from the carrier.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}

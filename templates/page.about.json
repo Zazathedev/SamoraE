@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "kicker": "The house"
+      }
+    },
+    "copy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "More than a game. It is an experience.",
+        "text": "<p>SAMORA ENTERTAINMENTS is a destination for premium home entertainment and luxury game-room products. The work is to help a residence become a place people remember.</p><p>We present eight collections. Orders are fulfilled by established manufacturers and distributors, shipped directly to the client. We do not pretend to hold every piece in a showroom. What we hold is a standard: the product you see is the product described, with specifications taken from the supplier.</p><p>Photographs show the character of a collection. Dimensions, materials, power, inclusions and warranty are the text on the product. If a piece is large, custom, or being matched to equipment you already own, use the enquiry on the product.</p><p>Edit this text. Do not add a founding year, a street address or a credential that has not been supplied.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy"
+  ]
+}
