@@ -1,0 +1,26 @@
+<section class="section account">
+  <div class="page">
+    <h1 class="serif" style="font-size:3rem">{{ 'customer.order' | t }} {{ order.name }}</h1>
+    <p class="muted">{{ order.created_at | date: format: 'month_day_year' }} · {{ order.financial_status_label }}</p>
+    <table style="margin-top:1.4rem">
+      <tbody>
+        {%- for line in order.line_items -%}
+          <tr>
+            <td>{{ line.title }} {% unless line.product.has_only_default_variant %}<span class="muted">{{ line.variant.title }}</span>{% endunless %}</td>
+            <td>{{ line.quantity }}</td>
+            <td>{{ line.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">{{ 'customer.total' | t }} {{ order.total_price | money }}</p>
+    {%- if order.shipping_address -%}
+      <h2 class="serif" style="font-size:1.6rem;margin-top:1.4rem">{{ 'customer.shipping_address' | t }}</h2>
+      <p>{{ order.shipping_address | format_address }}</p>
+    {%- endif -%}
+    <p style="margin-top:1rem"><a class="link-gold" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a></p>
+  </div>
+</section>
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}
