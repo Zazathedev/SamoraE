@@ -1,0 +1,15 @@
+These photographs still need to be added. They ship in the theme zip because GitHub's text file API cannot upload binary photographs.
+
+arcade.jpg
+pool.jpg
+poker.jpg
+shuffleboard.jpg
+foosball.jpg
+air-hockey.jpg
+racing.jpg
+furniture.jpg
+hero.jpg
+lifestyle-room.jpg
+lifestyle-poker.jpg
+lifestyle-arcade.jpg
+detail-pool.jpg
