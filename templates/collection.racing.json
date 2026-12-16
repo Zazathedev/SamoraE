@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "A cockpit, not a gadget",
+        "editorial_text": "<p>Aluminum, upholstery and a footprint agreed before the monitors arrive.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

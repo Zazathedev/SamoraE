@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "Speed, without the noise",
+        "editorial_text": "<p>Air hockey belongs in a quiet house only when the blower is specified and the cabinet is finished like the millwork.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

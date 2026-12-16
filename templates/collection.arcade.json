@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "The ultimate arcade experience",
+        "editorial_text": "<p>A cabinet should feel like furniture. Upright, wall and multiplayer formats are specified for a paneled room, not a boardwalk.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

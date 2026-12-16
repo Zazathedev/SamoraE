@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "Length, grain and pace",
+        "editorial_text": "<p>Shuffleboard rewards a room with a clear axis. Length is chosen for the architecture.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

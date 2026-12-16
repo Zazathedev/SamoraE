@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "The poker room experience",
+        "editorial_text": "<p>A private game asks for a table that is comfortable for hours and discreet the rest of the week.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

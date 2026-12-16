@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 12,
+        "editorial_heading": "The art of the table",
+        "editorial_text": "<p>A pool table is the largest piece of furniture most homes will own. Proportion, cloth and the light above it decide the room.</p>",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
