@@ -210,8 +210,14 @@
   document.addEventListener("click", function (e) {
     var thumb = e.target.closest("[data-thumb]");
     if (!thumb) return;
+    e.preventDefault();
     var main = qs("[data-main-wrap] img");
-    if (main) main.src = thumb.getAttribute("data-thumb");
+    var next = thumb.getAttribute("data-thumb");
+    if (main && next) {
+      main.removeAttribute("srcset");
+      main.removeAttribute("sizes");
+      main.src = next;
+    }
     qsa("[data-thumb]").forEach(function (b) { b.classList.remove("is-active"); });
     thumb.classList.add("is-active");
   });

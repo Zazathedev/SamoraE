@@ -19,6 +19,9 @@
         {%- if image == blank and col != blank and col.image != blank -%}
           {%- assign image = col.image -%}
         {%- endif -%}
+        {%- if image == blank and col != blank and col.products.first.featured_image != blank -%}
+          {%- assign image = col.products.first.featured_image -%}
+        {%- endif -%}
         {%- assign url = col.url | default: block.settings.fallback_url -%}
         {%- assign photo_handle = col.handle | default: title | handleize -%}
         {%- capture from_label -%}{%- render 'from-price', collection: col -%}{%- endcapture -%}
@@ -28,8 +31,6 @@
             {%- if image != blank -%}
               {%- assign card_alt = image.alt | default: title -%}
               {{ image | image_url: width: 900 | image_tag: alt: card_alt, loading: 'lazy', widths: '400, 700, 900', sizes: '(min-width: 1100px) 25vw, 50vw' }}
-            {%- else -%}
-              {% render 'bundled-photo', handle: photo_handle, kind: 'card', alt: title %}
             {%- endif -%}
             {%- if from_label != blank -%}<span class="card__price">{{ from_label }}</span>{%- endif -%}
           </a>

@@ -9,11 +9,10 @@
         {%- assign from_label = from_label | strip -%}
         <article class="card">
           <a class="card__media" href="{{ collection.url }}">
-            {%- if collection.image -%}
-              {%- assign col_alt = collection.image.alt | default: collection.title -%}
-              {{ collection.image | image_url: width: 800 | image_tag: alt: col_alt, loading: 'lazy', widths: '400, 800' }}
-            {%- else -%}
-              {% render 'bundled-photo', handle: collection.handle, kind: 'card', alt: collection.title %}
+            {%- assign col_image = collection.image | default: collection.products.first.featured_image -%}
+            {%- if col_image != blank -%}
+              {%- assign col_alt = col_image.alt | default: collection.title -%}
+              {{ col_image | image_url: width: 800 | image_tag: alt: col_alt, loading: 'lazy', widths: '400, 800' }}
             {%- endif -%}
             {%- if from_label != blank -%}<span class="card__price">{{ from_label }}</span>{%- endif -%}
           </a>
