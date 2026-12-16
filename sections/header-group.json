@@ -1,0 +1,185 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "show": true,
+        "dismissible": true,
+        "text": "White-glove delivery arranged with our partners on qualifying collections.",
+        "link_label": "Shipping",
+        "link": "shopify://pages/shipping-policy",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "search_placeholder": "Search the collection",
+        "cart_note": "Shipping and tax are calculated in Shopify checkout.",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "home": {
+          "type": "link",
+          "settings": {
+            "label": "Home",
+            "url": "/"
+          }
+        },
+        "arcade": {
+          "type": "link",
+          "settings": {
+            "label": "Arcade Machines",
+            "url": "shopify://collections/arcade-machines"
+          }
+        },
+        "pool": {
+          "type": "link",
+          "settings": {
+            "label": "Pool Tables",
+            "url": "shopify://collections/pool-tables"
+          }
+        },
+        "poker": {
+          "type": "link",
+          "settings": {
+            "label": "Poker Tables",
+            "url": "shopify://collections/poker-tables"
+          }
+        },
+        "shuffle": {
+          "type": "link",
+          "settings": {
+            "label": "Shuffleboard Tables",
+            "url": "shopify://collections/shuffleboard-tables"
+          }
+        },
+        "foosball": {
+          "type": "link",
+          "settings": {
+            "label": "Foosball Tables",
+            "url": "shopify://collections/foosball-tables"
+          }
+        },
+        "air": {
+          "type": "link",
+          "settings": {
+            "label": "Air Hockey Tables",
+            "url": "shopify://collections/air-hockey-tables"
+          }
+        },
+        "racing": {
+          "type": "link",
+          "settings": {
+            "label": "Racing Simulators",
+            "url": "shopify://collections/racing-simulators"
+          }
+        },
+        "furniture": {
+          "type": "link",
+          "settings": {
+            "label": "Game Room Furniture",
+            "url": "shopify://collections/game-room-furniture"
+          }
+        },
+        "s-about": {
+          "type": "secondary",
+          "settings": {
+            "label": "About",
+            "url": "shopify://pages/about"
+          }
+        },
+        "s-contact": {
+          "type": "secondary",
+          "settings": {
+            "label": "Contact",
+            "url": "shopify://pages/contact"
+          }
+        },
+        "s-journal": {
+          "type": "secondary",
+          "settings": {
+            "label": "Journal",
+            "url": "/blogs/journal"
+          }
+        },
+        "s-shipping": {
+          "type": "secondary",
+          "settings": {
+            "label": "Shipping",
+            "url": "shopify://pages/shipping-policy"
+          }
+        },
+        "s-returns": {
+          "type": "secondary",
+          "settings": {
+            "label": "Returns",
+            "url": "shopify://pages/returns-and-refunds"
+          }
+        },
+        "s-warranty": {
+          "type": "secondary",
+          "settings": {
+            "label": "Warranty",
+            "url": "shopify://pages/warranty"
+          }
+        },
+        "s-assembly": {
+          "type": "secondary",
+          "settings": {
+            "label": "Assembly",
+            "url": "shopify://pages/assembly"
+          }
+        },
+        "s-faq": {
+          "type": "secondary",
+          "settings": {
+            "label": "FAQ",
+            "url": "shopify://pages/faq"
+          }
+        },
+        "s-privacy": {
+          "type": "secondary",
+          "settings": {
+            "label": "Privacy",
+            "url": "shopify://pages/privacy-policy"
+          }
+        },
+        "s-terms": {
+          "type": "secondary",
+          "settings": {
+            "label": "Terms",
+            "url": "shopify://pages/terms-of-service"
+          }
+        }
+      },
+      "block_order": [
+        "home",
+        "arcade",
+        "pool",
+        "poker",
+        "shuffle",
+        "foosball",
+        "air",
+        "racing",
+        "furniture",
+        "s-about",
+        "s-contact",
+        "s-journal",
+        "s-shipping",
+        "s-returns",
+        "s-warranty",
+        "s-assembly",
+        "s-faq",
+        "s-privacy",
+        "s-terms"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

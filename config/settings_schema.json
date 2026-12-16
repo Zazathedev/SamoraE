@@ -1,0 +1,88 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SAMORA ENTERTAINMENTS",
+    "theme_version": "1.0.0",
+    "theme_author": "SAMORA ENTERTAINMENTS",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "paragraph", "content": "SAMORA ENTERTAINMENTS. Leave contact fields blank until you have a real email, telephone or address. Do not invent them." },
+      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Optional. If empty, the text wordmark is used." },
+      { "type": "text", "id": "logo_line_1", "label": "Wordmark line 1", "default": "SAMORA" },
+      { "type": "text", "id": "logo_line_2", "label": "Wordmark line 2", "default": "ENTERTAINMENTS" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "image_picker", "id": "social_og_image", "label": "Social sharing image" },
+      { "type": "text", "id": "brand_email", "label": "Support email", "info": "Shown in the footer and on the contact page only after you add it." },
+      { "type": "text", "id": "brand_phone", "label": "Telephone", "info": "Leave blank if you do not publish a number." },
+      { "type": "textarea", "id": "brand_address", "label": "Address", "info": "Leave blank if you do not publish a street address." },
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_header_font", "label": "Headings", "default": "playfair_display_n4" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body", "default": "inter_n4" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1600, "step": 20, "unit": "px", "default": 1440 },
+      {
+        "type": "select",
+        "id": "default_scheme",
+        "label": "Default color scheme",
+        "default": "scheme-1",
+        "options": [
+          { "value": "scheme-1", "label": "Obsidian" },
+          { "value": "scheme-2", "label": "Deep black" },
+          { "value": "scheme-3", "label": "Charcoal" },
+          { "value": "scheme-4", "label": "Ivory" },
+          { "value": "scheme-5", "label": "Paper" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_accent", "label": "Champagne gold", "default": "#C6A15B" },
+      { "type": "color", "id": "color_accent_soft", "label": "Light gold", "default": "#E5CC96" },
+      { "type": "color", "id": "color_muted", "label": "Muted grey", "default": "#A5A5A5" },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          { "type": "color", "id": "background", "label": "Background", "default": "#090909" },
+          { "type": "color_background", "id": "background_gradient", "label": "Background gradient" },
+          { "type": "color", "id": "text", "label": "Text", "default": "#F5F1E8" },
+          { "type": "color", "id": "button", "label": "Button", "default": "#C6A15B" },
+          { "type": "color", "id": "button_label", "label": "Button label", "default": "#090909" },
+          { "type": "color", "id": "secondary_button_label", "label": "Secondary button label", "default": "#E5CC96" },
+          { "type": "color", "id": "shadow", "label": "Shadow", "default": "#050505" }
+        ],
+        "role": {
+          "text": "text",
+          "background": { "solid": "background", "gradient": "background_gradient" },
+          "links": "secondary_button_label",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "secondary_button_label",
+          "secondary_button_border": "secondary_button_label"
+        }
+      }
+    ]
+  }
+]

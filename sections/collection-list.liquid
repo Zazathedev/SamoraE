@@ -1,0 +1,70 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page">
+    <div class="section__head">
+      <div>
+        {%- if section.settings.kicker != blank -%}<p class="eyebrow">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 class="serif" style="font-size:clamp(2.6rem,5vw,4rem);margin-top:.4rem">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="link-gold" href="{{ section.settings.link | default: routes.collections_url }}">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+    <div class="grid-4">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        {%- assign title = block.settings.title | default: col.title -%}
+        {%- assign text = block.settings.text -%}
+        {%- if text == blank and col != blank -%}{% assign text = col.description %}{% endif -%}
+        {%- assign image = block.settings.image -%}
+        {%- if image == blank and col != blank and col.image != blank -%}
+          {%- assign image = col.image -%}
+        {%- endif -%}
+        {%- assign url = col.url | default: block.settings.fallback_url -%}
+        {%- assign photo_handle = col.handle | default: title | handleize -%}
+        <article class="card" {{ block.shopify_attributes }}>
+          <a class="card__media" href="{{ url | default: '#' }}">
+            {%- if image != blank -%}
+              {%- assign card_alt = image.alt | default: title -%}
+              {{ image | image_url: width: 900 | image_tag: alt: card_alt, loading: 'lazy', widths: '400, 700, 900', sizes: '(min-width: 1100px) 25vw, 50vw' }}
+            {%- else -%}
+              {% render 'bundled-photo', handle: photo_handle, kind: 'card', alt: title %}
+            {%- endif -%}
+          </a>
+          <div class="card__body">
+            <h3><a href="{{ url | default: '#' }}">{{ title }}</a></h3>
+            {%- if text != blank -%}<p class="muted" style="margin-top:.45rem;font-size:.9rem">{{ text | strip_html | truncate: 140 }}</p>{%- endif -%}
+            <a class="link-gold" href="{{ url | default: '#' }}" style="display:inline-block;margin-top:.8rem">{{ block.settings.link_label }}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The collections" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection" },
+    { "type": "text", "id": "link_label", "label": "View all label", "default": "View all" },
+    { "type": "url", "id": "link", "label": "View all link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title override", "info": "Leave blank to use the collection title." },
+        { "type": "textarea", "id": "text", "label": "Description override", "info": "Leave blank to use the collection description." },
+        { "type": "image_picker", "id": "image", "label": "Image override", "info": "Leave blank to use the collection image." },
+        { "type": "url", "id": "fallback_url", "label": "Link if no collection is selected" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore collection" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection list" }]
+}
+{% endschema %}
