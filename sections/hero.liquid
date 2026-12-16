@@ -1,9 +1,12 @@
 <section class="hero color-{{ section.settings.color_scheme }}">
   <div class="hero__media">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 2400 | image_tag: alt: section.settings.image.alt, widths: '800, 1400, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
-    {%- else -%}
-      {% render 'bundled-photo', handle: 'hero', kind: 'wide', alt: section.settings.heading, class: 'cover', loading: 'eager', fetchpriority: 'high' %}
+    {%- assign hero_image = section.settings.image -%}
+    {%- if hero_image == blank -%}
+      {%- assign hero_image = collections['arcade-machines'].products.first.featured_image | default: collections.all.products.first.featured_image -%}
+    {%- endif -%}
+    {%- if hero_image != blank -%}
+      {%- assign hero_alt = hero_image.alt | default: section.settings.heading -%}
+      {{ hero_image | image_url: width: 2400 | image_tag: alt: hero_alt, widths: '800, 1400, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', class: 'cover' }}
     {%- endif -%}
   </div>
   <div class="hero__shade"></div>

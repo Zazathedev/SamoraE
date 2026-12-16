@@ -7,13 +7,16 @@
       {%- for block in section.blocks -%}
         <article class="{% cycle '', 'flip' %}" {{ block.shopify_attributes }}>
           <div>
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 1600 | image_tag: alt: block.settings.image.alt, loading: 'lazy', widths: '700, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
-            {%- elsif block.settings.collection != blank and block.settings.collection.image != blank -%}
-              {{ block.settings.collection.image | image_url: width: 1600 | image_tag: alt: block.settings.collection.image.alt, loading: 'lazy', widths: '700, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
-            {%- else -%}
-              {%- assign photo_handle = block.settings.bundled_photo | default: block.settings.collection.handle -%}
-              {% render 'bundled-photo', handle: photo_handle, kind: 'wide', alt: block.settings.heading %}
+            {%- assign feature_image = block.settings.image -%}
+            {%- if feature_image == blank and block.settings.collection != blank and block.settings.collection.image != blank -%}
+              {%- assign feature_image = block.settings.collection.image -%}
+            {%- endif -%}
+            {%- if feature_image == blank and block.settings.collection != blank -%}
+              {%- assign feature_image = block.settings.collection.products.first.featured_image -%}
+            {%- endif -%}
+            {%- if feature_image != blank -%}
+              {%- assign feature_alt = feature_image.alt | default: block.settings.heading -%}
+              {{ feature_image | image_url: width: 1600 | image_tag: alt: feature_alt, loading: 'lazy', widths: '700, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
             {%- endif -%}
           </div>
           <div>

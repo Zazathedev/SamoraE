@@ -1,10 +1,9 @@
 <section class="banner color-{{ section.settings.color_scheme }}">
-  {%- assign banner = section.settings.image | default: collection.image -%}
+  {%- assign banner = section.settings.image | default: collection.image | default: collection.products.first.featured_image -%}
   <div class="banner__media">
     {%- if banner != blank -%}
-      {{ banner | image_url: width: 2400 | image_tag: alt: banner.alt, widths: '800, 1400, 2400', sizes: '100vw', loading: 'eager' }}
-    {%- else -%}
-      {% render 'bundled-photo', handle: collection.handle, kind: 'wide', alt: collection.title, class: 'cover', loading: 'eager', fetchpriority: 'high' %}
+      {%- assign banner_alt = banner.alt | default: collection.title -%}
+      {{ banner | image_url: width: 2400 | image_tag: alt: banner_alt, widths: '800, 1400, 2400', sizes: '100vw', loading: 'eager', class: 'cover' }}
     {%- endif -%}
   </div>
   <div class="banner__shade"></div>
@@ -110,10 +109,10 @@
 {%- if section.settings.editorial_heading != blank or section.settings.editorial_text != blank -%}
   <section class="section color-{{ section.settings.color_scheme }}">
     <div class="page split">
-      {%- if collection.image != blank -%}
-        {{ collection.image | image_url: width: 1400 | image_tag: alt: collection.image.alt, loading: 'lazy', widths: '600, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw' }}
-      {%- else -%}
-        {% render 'bundled-photo', handle: collection.handle, kind: 'card', alt: collection.title %}
+      {%- assign side_image = collection.image | default: collection.products.first.featured_image -%}
+      {%- if side_image != blank -%}
+        {%- assign side_alt = side_image.alt | default: collection.title -%}
+        {{ side_image | image_url: width: 1400 | image_tag: alt: side_alt, loading: 'lazy', widths: '600, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw' }}
       {%- endif -%}
       <div>
         <h2 class="serif" style="font-size:clamp(2.2rem,4vw,3.4rem)">{{ section.settings.editorial_heading }}</h2>
