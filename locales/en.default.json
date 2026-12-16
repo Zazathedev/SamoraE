@@ -51,7 +51,7 @@
   "search": {
     "title": "Search",
     "placeholder": "Search the collection",
-    "results": "{{ count }} results for \u201c{{ terms }}\u201d"
+    "results": "{{ count }} results for “{{ terms }}”"
   },
   "newsletter": {
     "label": "Email address",
