@@ -1,0 +1,208 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page" style="padding-bottom:0">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span aria-hidden="true">/</span>
+      {%- endif -%}
+      <span>{{ product.title }}</span>
+    </nav>
+  </div>
+  <div class="page product">
+    <div class="product__gallery">
+      {%- if product.media.size > 0 -%}
+        {%- assign featured = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+        <div data-main-wrap>
+          {%- if featured.preview_image -%}
+            {{ featured.preview_image | image_url: width: 1600 | image_tag: alt: product.title, widths: '600, 1000, 1600', sizes: '(min-width: 750px) 55vw, 100vw' }}
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="thumbs">
+            {%- for media in product.media -%}
+              {%- if media.preview_image -%}
+                <button type="button" class="{% if forloop.first %}is-active{% endif %}" data-thumb="{{ media.preview_image | image_url: width: 1600 }}" aria-label="{{ 'products.image' | t: index: forloop.index }}">
+                  {{ media.preview_image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="empty-photo"><span class="serif">{{ product.title }}</span></div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      {%- if collection -%}<p class="eyebrow">{{ collection.title }}</p>{%- endif -%}
+      <h1 class="serif" style="font-size:clamp(2.6rem,5vw,4.2rem);margin-top:.4rem">{{ product.title }}</h1>
+      <p class="price" data-price style="font-size:2.2rem;margin-top:.8rem">{{ product.selected_or_first_available_variant.price | money }}</p>
+      {%- if product.description != blank -%}
+        <div class="rte" style="margin-top:1rem">{{ product.description }}</div>
+      {%- endif -%}
+
+      {% form 'product', product, class: 'stack-form product-form' %}
+        <script type="application/json" data-product-json>{{ product | json }}</script>
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset style="border:0;padding:0;margin-top:1.2rem">
+              <legend class="eyebrow">{{ option.name }}</legend>
+              <div class="variant-list">
+                {%- for value in option.values -%}
+                  <label>
+                    <input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}" data-option {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+        <div style="margin-top:1rem">
+          <label class="eyebrow" for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+          <input class="qty" id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1" style="margin-top:.4rem">
+        </div>
+        <button class="btn btn--full" type="submit" style="margin-top:1rem" data-add-label="{{ 'products.add_to_cart' | t }}" data-sold-label="{{ 'products.sold_out' | t }}" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+          {%- if product.selected_or_first_available_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+        </button>
+        {{ form | payment_button }}
+        <p class="muted" style="font-size:.875rem">{{ section.settings.checkout_note }}</p>
+      {% endform %}
+
+      {%- if section.settings.show_inquiry -%}
+        <details style="margin-top:1.2rem">
+          <summary class="link-gold">{{ section.settings.inquiry_label }}</summary>
+          {% form 'contact' %}
+            {%- if form.posted_successfully? -%}<p class="form-success" role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+            {{ form.errors | default_errors }}
+            <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
+            <input type="hidden" name="contact[product_url]" value="{{ shop.url }}{{ product.url }}">
+            <label class="visually-hidden" for="InquiryName">{{ 'contact.name' | t }}</label>
+            <input class="field" id="InquiryName" type="text" name="contact[name]" placeholder="{{ 'contact.name' | t }}" required style="margin-top:.8rem">
+            <label class="visually-hidden" for="InquiryEmail">{{ 'contact.email' | t }}</label>
+            <input class="field" id="InquiryEmail" type="email" name="contact[email]" placeholder="{{ 'contact.email' | t }}" required style="margin-top:.5rem">
+            <label class="visually-hidden" for="InquiryBody">{{ 'contact.message' | t }}</label>
+            <textarea class="field" id="InquiryBody" name="contact[body]" rows="4" placeholder="{{ 'contact.message' | t }}" required style="margin-top:.5rem"></textarea>
+            <button class="btn" type="submit" style="margin-top:.6rem">{{ 'contact.send' | t }}</button>
+          {% endform %}
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="section color-{{ section.settings.color_scheme }}" style="background:var(--charcoal)">
+  <div class="page split">
+    <div>
+      <h2 class="serif" style="font-size:2.4rem">{{ section.settings.specs_heading }}</h2>
+      <p class="muted" style="margin-top:.6rem">{{ section.settings.specs_note }}</p>
+      <table class="specs">
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'spec' and block.settings.metafield != blank -%}
+              {%- assign parts = block.settings.metafield | split: '.' -%}
+              {%- assign spec = product.metafields[parts[0]][parts[1]].value -%}
+              {%- if spec != blank -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th>{{ block.settings.label }}</th>
+                  <td>{{ spec }}</td>
+                </tr>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;gap:.8rem">
+      {%- if section.settings.shipping_text != blank -%}
+        <details class="trust" open>
+          <summary class="serif" style="font-size:1.5rem">{{ section.settings.shipping_heading }}</summary>
+          <div class="rte muted" style="margin-top:.5rem">{{ section.settings.shipping_text }}</div>
+        </details>
+      {%- endif -%}
+      {%- if section.settings.warranty_text != blank -%}
+        <details class="trust">
+          <summary class="serif" style="font-size:1.5rem">{{ section.settings.warranty_heading }}</summary>
+          <div class="rte muted" style="margin-top:.5rem">{{ section.settings.warranty_text }}</div>
+        </details>
+      {%- endif -%}
+      {%- if section.settings.assembly_text != blank -%}
+        <details class="trust">
+          <summary class="serif" style="font-size:1.5rem">{{ section.settings.assembly_heading }}</summary>
+          <div class="rte muted" style="margin-top:.5rem">{{ section.settings.assembly_text }}</div>
+        </details>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'note' -%}
+          <details class="trust" {{ block.shopify_attributes }}>
+            <summary class="serif" style="font-size:1.5rem">{{ block.settings.heading }}</summary>
+            <div class="rte muted" style="margin-top:.5rem">{{ block.settings.text }}</div>
+          </details>
+        {%- elsif block.type == '@app' -%}
+          <div {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | json }},
+  "image": [{% if product.featured_image %}{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}{% endif %}],
+  "sku": {{ product.selected_or_first_available_variant.sku | json }},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: product.url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": "{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}",
+    "availability": "https://schema.org/{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}"
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "checkout_note", "label": "Checkout note", "default": "Checkout is Shopify\u2019s secure checkout. Lead time is confirmed by the supplier fulfilling the order." },
+    { "type": "checkbox", "id": "show_inquiry", "label": "Show enquiry form", "default": true },
+    { "type": "text", "id": "inquiry_label", "label": "Enquiry label", "default": "Enquire about this piece" },
+    { "type": "text", "id": "specs_heading", "label": "Specifications heading", "default": "Specifications" },
+    { "type": "textarea", "id": "specs_note", "label": "Specifications note", "default": "Rows appear only when the matching product metafield has a value. Nothing is invented." },
+    { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Shipping and delivery" },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping text", "default": "<p>Fulfilled by the manufacturer or distributor to a United States address. White-glove service is stated only when that partner offers it.</p>" },
+    { "type": "text", "id": "warranty_heading", "label": "Warranty heading", "default": "Warranty" },
+    { "type": "richtext", "id": "warranty_text", "label": "Warranty text", "default": "<p>Coverage is the manufacturer\u2019s warranty for this piece. We help you open a claim. We do not add coverage the maker has not granted.</p>" },
+    { "type": "text", "id": "assembly_heading", "label": "Assembly heading", "default": "Assembly" },
+    { "type": "richtext", "id": "assembly_text", "label": "Assembly text", "default": "<p>Follow the guide in the crate. Slate, wall mounts and some simulators need a professional. If this listing is silent, ask before delivery.</p>" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Specification",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Dimensions" },
+        { "type": "text", "id": "metafield", "label": "Metafield", "info": "namespace.key \u2014 for example custom.dimensions", "default": "custom.dimensions" }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Note",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "A question" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Answer from your own policy.</p>" }
+      ]
+    },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}
