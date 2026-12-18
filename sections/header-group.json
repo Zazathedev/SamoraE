@@ -1,9 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header",
   "sections": {
     "announcement": {
       "type": "announcement-bar",
+      "disabled": true,
       "settings": {
         "show": true,
         "dismissible": true,
@@ -15,11 +25,6 @@
     },
     "header": {
       "type": "header",
-      "settings": {
-        "search_placeholder": "Search the collection",
-        "cart_note": "Shipping and tax are calculated in Shopify checkout.",
-        "color_scheme": "scheme-1"
-      },
       "blocks": {
         "home": {
           "type": "link",
@@ -175,7 +180,13 @@
         "s-faq",
         "s-privacy",
         "s-terms"
-      ]
+      ],
+      "settings": {
+        "menu": "",
+        "search_placeholder": "Search the collection",
+        "cart_note": "Shipping and tax are calculated in Shopify checkout.",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
