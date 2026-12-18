@@ -147,6 +147,19 @@ h1, h2, h3, .serif {
 }
 .wordmark img { max-height: 3.2rem; width: auto; }
 .header__tools { display: flex; align-items: center; }
+.header__social { display: none; }
+.socials { display: flex; gap: 0.4rem; align-items: center; list-style: none; margin: 1rem 0 0; padding: 0; }
+.socials a {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(198 161 91 / 0.45);
+  color: var(--gold);
+}
+.socials a:hover { background: var(--gold); color: var(--obsidian); }
+.socials svg { width: 1.05rem; height: 1.05rem; }
+.drawer .socials { margin: 1.5rem 0 0; }
 .icon-btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; position: relative; }
 .icon-btn svg { width: 1.15rem; height: 1.15rem; }
 .bag-count {
@@ -368,6 +381,8 @@ a.card__media {
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
   .reasons { grid-template-columns: repeat(4, 1fr); }
   .menu-toggle { display: none; }
+  .header__social { display: block; }
+  .header__social .socials { margin: 0 0.35rem 0 0; }
   .wordmark { grid-column: 1; justify-self: start; align-items: flex-start; }
   .header__tools { grid-column: 3; }
   .wordmark__name { letter-spacing: 0.28em; font-size: 1.35rem; }

@@ -5,6 +5,7 @@
     </button>
     {% render 'wordmark' %}
     <div class="header__tools">
+      <div class="header__social">{% render 'social-links' %}</div>
       <button class="icon-btn" type="button" data-search-toggle aria-label="{{ 'general.search' | t }}">{% render 'icons', name: 'search' %}</button>
       <a class="icon-btn" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icons', name: 'account' %}</a>
       <button class="icon-btn" type="button" data-open="#CartDrawer" aria-label="{{ 'general.cart' | t }}">
@@ -61,6 +62,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {% render 'social-links' %}
   </nav>
 </div>
 

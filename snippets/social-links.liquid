@@ -1,0 +1,22 @@
+{%- liquid
+  assign facebook = settings.social_facebook | default: 'https://www.facebook.com/profile.php?id=61597471412493'
+  assign instagram = settings.social_instagram | default: 'https://www.instagram.com/samoraentertainments/'
+  assign tiktok = settings.social_tiktok | default: 'https://www.tiktok.com/@samoraentertainments'
+-%}
+<ul class="socials">
+  <li>
+    <a href="{{ instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      {% render 'icons', name: 'instagram' %}
+    </a>
+  </li>
+  <li>
+    <a href="{{ facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      {% render 'icons', name: 'facebook' %}
+    </a>
+  </li>
+  <li>
+    <a href="{{ tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      {% render 'icons', name: 'tiktok' %}
+    </a>
+  </li>
+</ul>

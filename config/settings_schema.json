@@ -19,11 +19,11 @@
       { "type": "text", "id": "brand_email", "label": "Support email", "info": "Shown in the footer and on the contact page only after you add it." },
       { "type": "text", "id": "brand_phone", "label": "Telephone", "info": "Leave blank if you do not publish a number." },
       { "type": "textarea", "id": "brand_address", "label": "Address", "info": "Leave blank if you do not publish a street address." },
-      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
-      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL", "default": "https://www.instagram.com/samoraentertainments/" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL", "default": "https://www.facebook.com/profile.php?id=61597471412493" },
       { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" },
       { "type": "text", "id": "social_youtube", "label": "YouTube URL" },
-      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" }
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL", "default": "https://www.tiktok.com/@samoraentertainments" }
     ]
   },
   {

@@ -5,12 +5,8 @@
       {%- if section.settings.tagline != blank -%}
         <p class="muted" style="margin-top:1.2rem;max-width:18rem">{{ section.settings.tagline }}</p>
       {%- endif -%}
-      <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap">
-        {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
-        {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}">Facebook</a>{%- endif -%}
-        {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}">Pinterest</a>{%- endif -%}
-        {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}">YouTube</a>{%- endif -%}
-        {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}">TikTok</a>{%- endif -%}
+      <div style="margin-top:1rem">
+        {% render 'social-links' %}
       </div>
     </div>
     {%- for block in section.blocks -%}
